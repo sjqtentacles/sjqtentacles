@@ -1,4 +1,4 @@
-# sjqtentacles 🐙
+# sjqtentacles
 
 Programming languages, machine-checked mathematics, and a very large pile of Standard ML.
 
