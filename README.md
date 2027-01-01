@@ -1,56 +1,65 @@
 # sjqtentacles
 
-Programming languages, machine-checked mathematics, and a very large pile of Standard ML.
-
-**380+** Standard ML libraries · **12** Lean 4 proof developments · **2** research preprints
+I build languages, engines and protocols from scratch, mostly in Rust and Standard ML. Writing code since the late 2000s.
 
 ## Projects
 
-| Project | What it is |
+### [blight](https://github.com/sjqtentacles/blight)
+
+A programming language with types strong enough to rule out whole classes of bugs. It compiles to native code or WebAssembly through LLVM. A small Rust kernel checks every program, and a second, independent checker can verify the result.
+
+```scheme
+;; Takes only non-empty vectors. Passing an empty one is a compile error.
+(define-rec safe-head (Pi ((A (Type 0)) (n Nat) (v (Vec A (Succ n)))) (Maybe A))
+  (lam (A n v) (match v
+    [(vnil) nothing]
+    [(vcons m x xs) (just x)])))
+```
+
+### [multiway](https://github.com/sjqtentacles/multiway)
+
+A graph rewriting engine in Rust with zero dependencies. It explores every possible rewrite at once and merges identical states, so one 422-million-node search collapses to about 400,000 states and runs on a laptop. **[Try it in the browser](https://sjqtentacles.github.io/multiway/)**
+
+<a href="https://sjqtentacles.github.io/multiway/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github.com/sjqtentacles/multiway/raw/main/docs/multiway-dark.png">
+    <img src="https://github.com/sjqtentacles/multiway/raw/main/docs/multiway-light.png" alt="The multiway viewer showing a graph of states branching and merging" width="100%">
+  </picture>
+</a>
+
+### [sonance](https://github.com/sjqtentacles/sonance)
+
+A modem that sends data through the air as sound, written in Rust. It measures the channel and adapts its speed, corrects errors with LDPC and fountain codes, and runs natively, in the browser, or from C.
+
+### [slingshot-computing](https://github.com/sjqtentacles/slingshot-computing) and [orbital-memory](https://github.com/sjqtentacles/orbital-memory)
+
+Computer parts built out of simulated gravity, in Python. One makes logic gates and an adder from bodies flying past each other. The other stores a bit by which of two points a body keeps circling.
+
+## Standard ML
+
+More than 380 libraries that build on each other instead of outside packages. Nearly all are pure Standard ML and tested on both MLton and Poly/ML.
+
+- **[sml-tls](https://github.com/sjqtentacles/sml-tls)**: TLS 1.3 client and server, tested in live handshakes with OpenSSL
+- **[sml-gpt](https://github.com/sjqtentacles/sml-gpt)**: GPT-2 inference that loads the real 124M weights
+- **[sml-ui](https://github.com/sjqtentacles/sml-ui)**: a GUI toolkit that draws every pixel itself, with [sml-window](https://github.com/sjqtentacles/sml-window) to put it on screen
+- **[sml-lsp](https://github.com/sjqtentacles/sml-lsp)**: a language server for Standard ML, alongside a [formatter](https://github.com/sjqtentacles/sml-fmt) and [linter](https://github.com/sjqtentacles/sml-lint)
+
+| Area | Libraries |
 |---|---|
-| [blight](https://github.com/sjqtentacles/blight) | A self-hosting, dependently-typed language with a tiny trusted kernel (cubical and quantitative types, effects). Rust. |
-| [forge](https://github.com/sjqtentacles/forge) | An autonomous coding agent on a multi-agent LangGraph orchestrator, built around outcome-honesty invariants and baseline-aware merge gates. Python. |
-| [multiway](https://github.com/sjqtentacles/multiway) | A multiway hypergraph rewriting engine with e-graph-style state sharing. Zero dependencies, deterministic to the byte. Rust. |
-| [sonance](https://github.com/sjqtentacles/sonance) | An adaptive acoustic modem, data over sound: OFDM, LDPC, fountain codes. Rust. |
-| [sml-gpt](https://github.com/sjqtentacles/sml-gpt) | GPT-2 inference in pure Standard ML, byte-identical on two compilers. |
-| [orbital-memory](https://github.com/sjqtentacles/orbital-memory) and [slingshot-computing](https://github.com/sjqtentacles/slingshot-computing) | Computing with gravity: a memory cell stored in which Lagrange island a body librates in, and logic gates made of Newtonian point masses. Python. |
-| [raydial](https://github.com/sjqtentacles/raydial) and [raypals](https://github.com/sjqtentacles/raypals) | raylib libraries for dialogue boxes and sprites. C. |
-| [lean-*](https://github.com/sjqtentacles?tab=repositories&q=lean-) | Ten verified libraries in Lean 4: red-black trees, ROBDDs, union-find, Fenwick trees, DFA/NFA, DPLL, a Pratt parser, STLC type soundness, and more. |
+| Developer tools | [fmt](https://github.com/sjqtentacles/sml-fmt) · [lint](https://github.com/sjqtentacles/sml-lint) · [lsp](https://github.com/sjqtentacles/sml-lsp) · [pkg](https://github.com/sjqtentacles/sml-pkg) · [elab](https://github.com/sjqtentacles/sml-elab) · [doc](https://github.com/sjqtentacles/sml-doc) · [test](https://github.com/sjqtentacles/sml-test) |
+| Languages | [parsec](https://github.com/sjqtentacles/sml-parsec) · [lisp](https://github.com/sjqtentacles/sml-lisp) · [wasm](https://github.com/sjqtentacles/sml-wasm) · [lambda](https://github.com/sjqtentacles/sml-lambda) · [hm](https://github.com/sjqtentacles/sml-hm) · [datalog](https://github.com/sjqtentacles/sml-datalog) · [minikanren](https://github.com/sjqtentacles/sml-minikanren) |
+| Networking | [tls](https://github.com/sjqtentacles/sml-tls) · [http](https://github.com/sjqtentacles/sml-http) · [http2](https://github.com/sjqtentacles/sml-http2) · [ws](https://github.com/sjqtentacles/sml-ws) · [mqtt](https://github.com/sjqtentacles/sml-mqtt) · [dns](https://github.com/sjqtentacles/sml-dns) · [router](https://github.com/sjqtentacles/sml-router) |
+| Cryptography | [aead](https://github.com/sjqtentacles/sml-aead) · [ed25519](https://github.com/sjqtentacles/sml-ed25519) · [x25519](https://github.com/sjqtentacles/sml-x25519) · [secp256k1](https://github.com/sjqtentacles/sml-secp256k1) · [sha3](https://github.com/sjqtentacles/sml-sha3) · [rsa](https://github.com/sjqtentacles/sml-rsa) |
+| Formats | [json](https://github.com/sjqtentacles/sml-json) · [yaml](https://github.com/sjqtentacles/sml-yaml) · [protobuf](https://github.com/sjqtentacles/sml-protobuf) · [sqlite](https://github.com/sjqtentacles/sml-sqlite) · [png](https://github.com/sjqtentacles/sml-png) · [zstd](https://github.com/sjqtentacles/sml-zstd) · [deflate](https://github.com/sjqtentacles/sml-deflate) |
+| Storage | [sql](https://github.com/sjqtentacles/sml-sql) · [kv](https://github.com/sjqtentacles/sml-kv) · [btree](https://github.com/sjqtentacles/sml-btree) · [wal](https://github.com/sjqtentacles/sml-wal) · [mvcc](https://github.com/sjqtentacles/sml-mvcc) · [redis](https://github.com/sjqtentacles/sml-redis) |
+| Data structures | [rope](https://github.com/sjqtentacles/sml-rope) · [hamt](https://github.com/sjqtentacles/sml-hamt) · [fingertree](https://github.com/sjqtentacles/sml-fingertree) · [crdt](https://github.com/sjqtentacles/sml-crdt) · [bloom](https://github.com/sjqtentacles/sml-bloom) · [lru](https://github.com/sjqtentacles/sml-lru) |
+| Machine learning | [gpt](https://github.com/sjqtentacles/sml-gpt) · [transformer](https://github.com/sjqtentacles/sml-transformer) · [autodiff](https://github.com/sjqtentacles/sml-autodiff) · [nn](https://github.com/sjqtentacles/sml-nn) · [tensor](https://github.com/sjqtentacles/sml-tensor) |
+| Graphics | [ui](https://github.com/sjqtentacles/sml-ui) · [window](https://github.com/sjqtentacles/sml-window) · [tui](https://github.com/sjqtentacles/sml-tui) · [raster](https://github.com/sjqtentacles/sml-raster) · [svg](https://github.com/sjqtentacles/sml-svg) · [plot](https://github.com/sjqtentacles/sml-plot) |
+| Audio | [synth](https://github.com/sjqtentacles/sml-synth) · [sequencer](https://github.com/sjqtentacles/sml-sequencer) · [midi](https://github.com/sjqtentacles/sml-midi) · [wav](https://github.com/sjqtentacles/sml-wav) · [dsp](https://github.com/sjqtentacles/sml-dsp) |
+| Games | [chess](https://github.com/sjqtentacles/sml-chess) · [go](https://github.com/sjqtentacles/sml-go) · [roguelike](https://github.com/sjqtentacles/sml-roguelike) · [physics](https://github.com/sjqtentacles/sml-physics) · [ecs](https://github.com/sjqtentacles/sml-ecs) |
 
-## Research
+**[See all of them](https://github.com/sjqtentacles/awesome-standard-ml)**
 
-<img src="assets/pulley-8-to-1.svg" align="right" width="150" alt="Three pulleys lifting a load of 8 with a pull of 1">
+Older projects: [forge](https://github.com/sjqtentacles/forge) (coding agent), [raydial](https://github.com/sjqtentacles/raydial) and [raypals](https://github.com/sjqtentacles/raypals) (raylib libraries).
 
-Original results, each with a paper and a proof checked by Lean 4.
-
-**No rig of *n* pulleys lifts more than 2<sup>*n*</sup>.**
-Which mechanical advantages can *n* ideal pulleys produce? An exhaustive enumeration finds 1, 3, 10, 32, 115, 424 distinct ratios for *n* = 0 to 5, and a Lean proof bounds every rig, for every *n*, by 2<sup>*n*</sup>. The rig on the right reaches 8 with three pulleys.
-[paper](https://github.com/sjqtentacles/lean-pulley-numbers/blob/main/paper/pulley-numbers.pdf) · [code](https://github.com/sjqtentacles/lean-pulley-numbers) · [doi:10.5281/zenodo.24719722](https://doi.org/10.5281/zenodo.24719722)
-
-**Arrhenius's sixth impossibility theorem is false as stated.**
-A machine-checked counterexample from population ethics: a reflexive, transitive and complete population axiology that satisfies all five of the theorem's conditions.
-[paper](https://github.com/sjqtentacles/lean-population-ethics/blob/main/paper/sixth-theorem.pdf) · [code](https://github.com/sjqtentacles/lean-population-ethics) · [doi:10.5281/zenodo.24549569](https://doi.org/10.5281/zenodo.24549569)
-
-<br clear="right">
-
-## The sml-* libraries
-
-More than 380 pure Standard ML libraries. They have no external dependencies, run on both MLton and Poly/ML, and are tested against the relevant RFC and spec vectors. Many are byte-identical across the two compilers.
-
-| Area | A few of them |
-|---|---|
-| Languages and tooling | A Standard ML toolchain written in Standard ML: `sml-mlast`, `sml-elab`, `sml-lsp`, `sml-lint`, `sml-fmt`, `sml-pkg`, plus `sml-parsec` |
-| Logic and proofs | `sml-sat`, `sml-smt`, `sml-bdd`, `sml-hm` |
-| Machine learning | GPT-2 from scratch: `sml-gpt`, `sml-transformer`, `sml-bytebpe`, `sml-safetensors`, `sml-nn`, `sml-autodiff` |
-| Cryptography and Bitcoin | `sml-secp256k1`, `sml-ed25519`, `sml-aes`, `sml-aead`, `sml-rsa`, `sml-merkle` |
-| Web and networking | `sml-http`, `sml-router`, `sml-jwt`, `sml-ws`, `sml-tls` |
-| Encoding and serialization | `sml-json`, `sml-cbor`, `sml-asn1`, plus codecs and compression |
-| Math and science | `sml-matrix`, `sml-rational`, `sml-tensor`, `sml-pde`, `sml-kalman` |
-| Data structures | `sml-graph`, `sml-rope`, `sml-crdt` |
-| Graphics and UI | A self-drawn immediate-mode GUI (`sml-ui`) that opens a real desktop window (`sml-window`) |
-
-Plus games, databases, information retrieval, audio, and more. [awesome-standard-ml](https://github.com/sjqtentacles/awesome-standard-ml) indexes the whole collection.
-
-## Also
-
-Mostly functional languages (Standard ML, OCaml, Haskell, Clojure, Scala, Racket, Lisp, Elixir, F#), but also Rust, C, Python, Go, and TypeScript. Games with raylib, phaser, love2d and a few hand-rolled engines. Interlinear Latin, Greek, and Old English, and longform writing in TeX.
+<sub>The cryptography is reference code. It hasn't been audited and isn't constant-time.</sub>
